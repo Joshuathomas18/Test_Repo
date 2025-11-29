@@ -1,0 +1,2 @@
+# This directory is used for persistent SQLite database storage
+# Database files are created at runtime and should not be committed to git

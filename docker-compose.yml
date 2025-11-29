@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  telemetry-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: krop-telemetry:latest
+    container_name: krop-telemetry-agent
+    network_mode: host
+    privileged: true
+    runtime: nvidia
+    volumes:
+      # I2C bus access for sensors
+      - /dev/i2c-1:/dev/i2c-1
+      # Persistent SQLite database
+      - ./data:/app/data
+      # AWS IoT certificates
+      - ./certs:/app/certs:ro
+      # Configuration file
+      - ./config:/app/config:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - NVIDIA_VISIBLE_DEVICES=all
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

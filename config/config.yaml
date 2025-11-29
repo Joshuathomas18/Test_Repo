@@ -1,0 +1,30 @@
+device:
+  device_id: "nvidia-jetson-001"
+  customer_id: "customer-123"
+
+aws:
+  iot_endpoint: "xxx.iot.us-east-1.amazonaws.com"
+  cert_path: "/app/certs/certificate.pem.crt"
+  key_path: "/app/certs/private.pem.key"
+  ca_path: "/app/certs/AmazonRootCA1.pem"
+  topic_template: "krop/telemetry/{customer_id}/{device_id}/sensors"
+
+database:
+  db_path: "/app/data/telemetry.db"
+  max_size_gb: 1
+  eviction_batch_size: 1000
+  batch_size: 50
+
+network:
+  check_interval_seconds: 5
+  ping_targets:
+    - "8.8.8.8"
+    - "1.1.1.1"
+  mqtt_keepalive_seconds: 60
+
+sensors:
+  poll_interval_seconds: 2.0
+
+logging:
+  level: "INFO"
+  format: "json"

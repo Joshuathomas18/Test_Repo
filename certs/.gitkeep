@@ -1,0 +1,4 @@
+# Place AWS IoT Core certificates in this directory:
+# - certificate.pem.crt
+# - private.pem.key
+# - AmazonRootCA1.pem
